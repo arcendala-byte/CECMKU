@@ -134,7 +134,7 @@ export default function ContactPage() {
                   href="mailto:arcelndala@gmail.com"
                   className="text-lg md:text-xl font-semibold text-[#2563EB] hover:underline break-all"
                 >
-                  arcelndala@gmail.com
+                  arcendala@gmail.com
                 </a>
 
                 <a
