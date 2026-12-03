@@ -1,7 +1,9 @@
-﻿import type { Metadata } from "next";
+﻿import "core-js/stable";
+import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/language-provider";
+import { Polyfills } from "@/components/polyfills";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -18,6 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body>
+        <Polyfills />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
