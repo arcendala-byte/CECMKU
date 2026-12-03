@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "prisma generate && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "test": "tsx --test tests/election-rules.test.ts tests/candidate-registration.test.ts tests/candidate-registration-db.integration.test.ts tests/language-provider.test.ts",
@@ -21,6 +21,7 @@
     "date-fns": "^4.4.0",
     "dotenv": "^18.0.10",
     "framer-motion": "^14.14.0",
+    "intersection-observer": "^0.12.2",
     "lucide-react": "^1.73.0",
     "next": "16.4.6",
     "next-auth": "^5.0.0-beta.32",

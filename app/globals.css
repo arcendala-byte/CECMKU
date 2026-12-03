@@ -18,6 +18,15 @@
   --radius-lg: 8px;
 }
 
+/* Fallback for older browsers (iOS 12 / Safari 12) so Framer Motion elements never stay invisible */
+@supports not (aspect-ratio: 1 / 1) {
+  [style*="opacity: 0"],
+  [style*="opacity:0"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
