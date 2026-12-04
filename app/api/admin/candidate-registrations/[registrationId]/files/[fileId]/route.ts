@@ -16,7 +16,17 @@ export async function GET(
     where: { id: fileId, registrationId },
     select: { originalName: true, storedName: true, mimeType: true, size: true, type: true },
   });
-  if (!file || path.basename(file.storedName) !== file.storedName) {
+  if (!file) {
+    return NextResponse.json({ error: "File not found." }, { status: 404 });
+  }
+
+  // Redirect directly to Vercel Blob when storedName is a cloud URL
+  if (file.storedName.startsWith("https://")) {
+    return NextResponse.redirect(file.storedName);
+  }
+
+  // Fallback for legacy local files
+  if (path.basename(file.storedName) !== file.storedName) {
     return NextResponse.json({ error: "File not found." }, { status: 404 });
   }
 
